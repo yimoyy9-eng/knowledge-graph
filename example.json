@@ -1,0 +1,116 @@
+{
+  "sources": {
+    "A": {
+      "p1": "Filter X measured turbidity."
+    },
+    "B": {
+      "p1": "Filter Y measured turbidity."
+    }
+  },
+  "nodes": [
+    {
+      "id": "X",
+      "label": "X",
+      "type": "device",
+      "evidence": [
+        {
+          "source_id": "A",
+          "paragraph_id": "p1",
+          "quote": "Filter X measured turbidity.",
+          "strength": "direct"
+        }
+      ]
+    },
+    {
+      "id": "Y",
+      "label": "Y",
+      "type": "device",
+      "evidence": [
+        {
+          "source_id": "B",
+          "paragraph_id": "p1",
+          "quote": "Filter Y measured turbidity.",
+          "strength": "direct"
+        }
+      ]
+    },
+    {
+      "id": "turbidity",
+      "label": "turbidity",
+      "type": "metric",
+      "evidence": [
+        {
+          "source_id": "A",
+          "paragraph_id": "p1",
+          "quote": "Filter X measured turbidity.",
+          "strength": "direct"
+        },
+        {
+          "source_id": "B",
+          "paragraph_id": "p1",
+          "quote": "Filter Y measured turbidity.",
+          "strength": "direct"
+        }
+      ]
+    }
+  ],
+  "edges": [
+    {
+      "id": "rA",
+      "from": "X",
+      "relation": "measures",
+      "to": "turbidity",
+      "conditions": "demo A",
+      "evidence": [
+        {
+          "source_id": "A",
+          "paragraph_id": "p1",
+          "quote": "Filter X measured turbidity.",
+          "strength": "direct"
+        }
+      ]
+    },
+    {
+      "id": "rB",
+      "from": "Y",
+      "relation": "measures",
+      "to": "turbidity",
+      "conditions": "demo B",
+      "evidence": [
+        {
+          "source_id": "B",
+          "paragraph_id": "p1",
+          "quote": "Filter Y measured turbidity.",
+          "strength": "direct"
+        }
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "question": "哪些设备测浊度？",
+      "where": {
+        "to": "turbidity"
+      }
+    },
+    {
+      "question": "A 报告哪种测量？",
+      "where": {
+        "source_id": "A"
+      }
+    },
+    {
+      "question": "Y 测什么？",
+      "where": {
+        "from": "Y"
+      }
+    },
+    {
+      "question": "A 是否支持 Y？",
+      "where": {
+        "from": "Y",
+        "source_id": "A"
+      }
+    }
+  ]
+}
