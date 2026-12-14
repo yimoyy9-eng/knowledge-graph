@@ -20,10 +20,19 @@ def query(g):
                 a,b = nodes[r['from']], nodes[r['to']]
                 if not r.get('relation') or not r.get('conditions'):
                     raise ValueError(k+': missing relation or scope')
+                schema=g.get('schema',{})
+                if schema and [a['type'],b['type']] not in schema.get(r['relation'],[]):
+                    raise ValueError(k+': direction or type violates schema')
                 for e in r['evidence']:
                     for n in (a,b):
                         if not any(m['source_id']==e['source_id'] for m in n['evidence']):
                             raise ValueError(k+': endpoint absent from source')
+    covered={e['source_id'] for edge in g['edges'] for e in edge['evidence']}
+    missing=set(g.get('required_sources',[]))-covered
+    if missing:
+        raise ValueError('no supported edges in '+str(sorted(missing)))
+    if len({json.dumps(q['where'],sort_keys=True) for q in g['queries']})<g.get('min_queries',1):
+        raise ValueError('insufficient distinct queries')
     for q in g['queries']:
         where = q['where']
         if not where or set(where)-{'from','to','relation','source_id','conditions','node'}:

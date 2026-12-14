@@ -112,5 +112,18 @@
         "source_id": "A"
       }
     }
-  ]
+  ],
+  "schema": {
+    "measures": [
+      [
+        "device",
+        "metric"
+      ]
+    ]
+  },
+  "required_sources": [
+    "A",
+    "B"
+  ],
+  "min_queries": 3
 }
